@@ -5,7 +5,7 @@ import { requireAuth } from '../middleware/requireAuth.ts';
 const router = Router();
 
 router.get('/', async (req: Request, res: Response) => {
-  const dogs = await Dog.find();
+  const dogs = await Dog.find().populate('breed vet');
   res.json(dogs);
 });
 
