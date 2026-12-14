@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express, { type Express, type Request, type Response } from 'express';
 import mongoose from 'mongoose';
 import dogRoutes from './routes/dog.routes.ts';

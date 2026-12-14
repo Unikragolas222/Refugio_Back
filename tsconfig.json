@@ -32,8 +32,7 @@
     "skipLibCheck": true,
     "rewriteRelativeImportExtensions": true,
     "erasableSyntaxOnly": true,
-    "noEmit": true,
-    
+    "noEmit": false,
   
   }
 }
