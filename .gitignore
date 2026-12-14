@@ -157,3 +157,6 @@ vite.config.ts.timestamp-*
 # Env
 .env
 *.env
+
+node_modules/
+dist/
