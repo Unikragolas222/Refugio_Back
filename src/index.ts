@@ -8,6 +8,7 @@ import session from 'express-session';
 import authRoutes from './routes/auth.routes.ts';
 
 const app: Express = express();
+app.set('trust proxy', 1);
 declare module 'express-session' {
   interface SessionData {
     vetId: string;
