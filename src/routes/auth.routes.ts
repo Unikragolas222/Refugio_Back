@@ -22,9 +22,16 @@ async function postRegister(req: Request, res: Response) {
     return res.status(400).json({ error: 'Faltan campos' });
   }
 
-  const hash = await bcrypt.hash(password, 10);
-  const vet = await Vet.create({ name, email, password: hash, specialty });
-  res.status(201).json({ id: vet._id });
+  try {
+    const hash = await bcrypt.hash(password, 10);
+    const vet = await Vet.create({ name, email, password: hash, specialty });
+    res.status(201).json({ id: vet._id });
+  } catch (err: unknown) {
+    if ((err as { code?: number }).code === 11000) {
+      return res.status(409).json({ error: 'Ese email ya está registrado' });
+    }
+    throw err;
+  }
 }
 
 async function postLogout(req: Request, res: Response) {
