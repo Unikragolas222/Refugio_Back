@@ -4,7 +4,7 @@ const BREEDS: Record<string, string> = {
   'caniche': 'poodle',
   'dalmata': 'dalmatian',
   'golden retriever': 'retriever/golden',
-};
+}; // Esto sobra, es como funcianaba antes de descubrir que hay una ruta para obtener todas las razas de la API, pero lo dejo por si acaso
 
 function toApiBreed(name: string): string {
   const clean = name
