@@ -6,15 +6,15 @@ import { getDogImage } from '../api/dogApi.ts';
 
 const router = Router();
 
+router.get('/', async (req: Request, res: Response) => {
+  const dogs = await Dog.find().populate('breed vet');
+  res.json(dogs);
+});
+
 router.post('/', requireAuth, async (req: Request, res: Response) => {
   const breed = await Breed.findById(req.body.breed);
   const image = await getDogImage(breed?.name ?? '', breed?.apiName ?? undefined);
   const dog = await Dog.create({ ...req.body, image });
-  res.status(201).json(dog);
-});
-
-router.post('/', requireAuth, async (req: Request, res: Response) => {
-  const dog = await Dog.create(req.body);
   res.status(201).json(dog);
 });
 
